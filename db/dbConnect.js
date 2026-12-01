@@ -6,10 +6,10 @@ const mysql = require('mysql2/promise');
 
 // DB 연결 설정
 const dbConfig = {
-    host : procces.env.DBHOST,
+    host : process.env.DBHOST,
     user : process.env.DBUSER,
-    password : procces.env.DBPASSWD,
-    databsase : procces.env.DATABASE,
+    password : process.env.DBPASSWD,
+    database : process.env.DATABASE,
     connectionLimit : 5
 };
 
