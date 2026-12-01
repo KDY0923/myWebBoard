@@ -32,7 +32,7 @@ router.route('/reg')
     try{
         let sql = `insert into user values('${userid}', password('${passwd}'), '${name}', '${email}', now())`;
         let [results] = await dbConn.query(sql);
-        console.log('사용자 등록 성공', results);
+        console.log('사용자 등록 성공: ', results);
         return res.render('register_res', {error : false, name : name});
     }catch(err){
         console.error('쿼리 오류 실행', err);
@@ -60,11 +60,25 @@ router.route('/login')
             return res.render('login_res', {error : true, msg : '아이디 또는 비밀번호가 일치하지 않습니다.'});   
         }
         let name = rows[0].name;
+        // 세션에 사용자 정보 저장
+        req.session.userid = userid;
+        req.session.name = name;
         return res.render('login_res', {error : false, name : name});
     }catch(err){
         console.error('select 쿼리 실행 오류 발생 : ', err);
         return res.status(400).send('쿼리 실행 오류');
     }
-})
+});
+
+router.route('/info')
+.get((req, res) => {
+    //세션에서 로그인 사용자 정보 가져오기
+    const userid = req.session.userid;
+    const name = req.session.name;
+    if ( !userid || !name ){
+        return res.status(401).send('로그인이 필요합니다');
+    }
+    return res.status(200).send(`사용자 정보 : ${userid} / ${name}`);
+});
 
 module.exports = router;
