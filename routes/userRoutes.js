@@ -22,7 +22,7 @@ router.route('/reg')
         let sql = `select * from user where userid= '${userid}'`;
         let [rows] = await dbConn.query(sql);
         if(rows.length > 0){
-            return res.render('register_res'), {error : true, msg : '이미 사용중인 아이디 입니다.'};   
+            return res.render('register_res', {error : true, msg : '이미 사용중인 아이디 입니다.'});   
         }
     }catch(err){
         console.error('select 쿼리 실행 오류 발생 : ', err);
@@ -39,5 +39,32 @@ router.route('/reg')
         return res.status(400).send('쿼리 실행 오류');
     }
 });
+
+router.route('/login')
+.get((req, res) => {
+    res.render('login');
+})
+.post(async(req, res) => {
+    // post data 가져오기
+    const {userid, passwd } = req.body;
+    if( !userid || !passwd ){
+        return res.status(400).send('필수값이 입력되지 않았습니다.');
+    }
+    // mysql 연결 불러오기
+    let dbConn = require('../db/dbConnect');
+    // 사용자 존재 여부 조회
+    try{
+        let sql = `select * from user where userid= '${userid}' and passwd = password('${passwd}')`;
+        let [rows] = await dbConn.query(sql);
+        if(rows.length == 0){
+            return res.render('login_res', {error : true, msg : '아이디 또는 비밀번호가 일치하지 않습니다.'});   
+        }
+        let name = rows[0].name;
+        return res.render('login_res', {error : false, name : name});
+    }catch(err){
+        console.error('select 쿼리 실행 오류 발생 : ', err);
+        return res.status(400).send('쿼리 실행 오류');
+    }
+})
 
 module.exports = router;
