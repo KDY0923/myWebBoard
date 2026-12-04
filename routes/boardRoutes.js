@@ -19,7 +19,7 @@ router.route('/write')
     let dbConn = require('../db/dbConnect');
     // 글 등록
     try{
-        let sql = `insert into user values('${userid}', '${title}', '${content}', 0, now(), '')`;
+        let sql = `insert into board values(NULL, '${userid}', '${title}', '${content}', 0, now(), '')`;
         let [results] = await dbConn.query(sql);
         console.log('글쓰기 성공: ', results);
         return res.render('write_res', {error : false});
