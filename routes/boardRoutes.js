@@ -92,5 +92,65 @@ router.route('/view/:idx')
     }
 })
 
+// 글 수정
+router.route('/edit/:idx')
+.get(async(req, res) => {
+    // 글번호 파라미터 받기
+    let idx = req.params.idx;
+
+    // db 변경
+    let dbConn = require('../db/dbConnect');
+
+    try{
+        // 해당 값 불러오기
+        let sql = `select * from board where idx = ${idx}`;
+        let [rows] = await dbConn.query(sql);
+        if (rows.length == 0) return res.status(400).send('게시글이 존재하지 않습니다');
+        return res.render('edit', {row : rows[0]});
+    }catch(err){
+        console.error(`${idx} 번호 글 조회 오류`, err);
+        return res.status(400).send('게시판 목록 조회 오류');
+    }
+})
+.post(async(req, res) => {
+    let idx = req.params.idx;
+    // post data 가져오기
+    let {userid, title, content} = req.body;
+    if(!userid || !title || !content) {
+        return res.status(400).send('필수 값이 입력되지 않았습니다.');
+    }
+    // db 연결
+    let dbConn = require('../db/dbConnect');
+
+    try{
+        // 글 수정 쿼리
+        let sql = `update board set title = '${title}', content = '${content}' where idx = ${idx}`;
+        let [results] = await dbConn.query(sql);
+        return res.render('edit_res', {error : false});
+    }catch(err){
+        console.error('update 쿼리 오류', err);
+        return res.render('edit_res', {error : true});
+    }
+});
+
+router.route('/del/:idx')
+.get (async(req, res) => {
+    let idx = req.params.idx;
+    return res.render('del', {idx : idx});
+})
+.post(async(req, res) => {
+    let idx = req.params.idx;
+    // db 연결
+    let dbConn = require('../db/dbConnect');
+    try{
+        let sql = `delete from board where idx = ${idx}`;
+        let [results] = await dbConn.query(sql);
+        return res.render('del_res', {error : false});
+    }catch{
+        console.error('delete 쿼리 오류', err);
+        return res.render('del_res', {error : true});
+    }
+});
+
 //모듈 내보내기
 module.exports = router;

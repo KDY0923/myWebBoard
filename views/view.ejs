@@ -31,8 +31,20 @@
             <!-- html 출력 %= %- 사용 -->
             <td><%- row.content %></td>
         </tr>
+    </table>
+    <table>
         <tr>
-            <td colspan="2"><input type="reset" value="초기화"> <input type="submit" value="글 등록"></td>
+            <td>
+                <a href="/board/edit/<%= row.idx %>">[수정]</a>
+            </td>
+            <td>
+                <a href="/board/del/<%= row.idx %>">[삭제]</a>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <a href="/board/list">[글 목록]</a>
+            </td>
         </tr>
     </table>
 </body>
