@@ -70,7 +70,7 @@ router.route('/login')
     }
 });
 
-router.route('/info')
+router.route('/mypage')
 .get((req, res) => {
     //세션에서 로그인 사용자 정보 가져오기
     const userid = req.session.userid;

@@ -14,8 +14,7 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 app.get('/', (req, res) => {
-    res.status(200);
-    res.send('myWebBoard');
+    res.render('home');
 });
 
 // 뷰 엔진 설정
