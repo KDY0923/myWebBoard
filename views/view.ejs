@@ -34,16 +34,18 @@
     </table>
     <table>
         <tr>
-            <td>
-                <a href="/board/edit/<%= row.idx %>">[수정]</a>
-            </td>
-            <td>
-                <a href="/board/del/<%= row.idx %>">[삭제]</a>
-            </td>
+            <% if(curr_user === row.userid){ %>
+                <td>
+                    <a href="/board/edit/<%= row.idx %>">[수정]</a>
+                </td>
+                <td>
+                    <a href="/board/del/<%= row.idx %>">[삭제]</a>
+                </td>
+            <% } %>
         </tr>
         <tr>
             <td colspan="2">
-                <a href="/board/list">[글 목록]</a>
+                <a href="/board/list/<%= page %>">[글 목록]</a>
             </td>
         </tr>
     </table>

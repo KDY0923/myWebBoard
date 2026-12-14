@@ -7,6 +7,7 @@
 </head>
 <body>
     <h1>게시판</h1>
+    <p>당신의 ID :<%= curr_user %></p>
     <div style="display: inline-block; position: relative; left: 514px;">
         <button onclick="location.href='/board/write'" style="text-align: right;">글 쓰러가기</button>
     </div>
@@ -25,7 +26,7 @@
         <tr>
             <td style="text-align: center;"><%= row.idx %></td>
             <td><%= row.userid %></td>
-            <td><a href="/board/view/<%= row.idx %>"><%= row.title %></a></td>
+            <td><a href="/board/view/<%= row.idx %>?page=<%= page %>"><%= row.title %></a></td> <!-- ?page=값을 이용해 page값 받아오기 -->
             <td><%= row.reg_date %></td>
             <td style="text-align: right;"><%= row.hit %></td>
         </tr>

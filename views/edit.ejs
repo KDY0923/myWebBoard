@@ -9,26 +9,31 @@
 
 <body>
     <h1>글 수정</h1>
-    <form name="write" action="" method="post">
-        <table>
-            <tr>
-                <td>작성자:</td>
-                <td><input type="text" name="userid" value="<%=row.userid%>" readonly required></td>
-            </tr>
-            <tr>
-                <td>제목:</td>
-                <td><input type="text" name="title" placeholder="제목 입력" value="<%=row.title%>" required></td>
-            </tr>
-            <tr>
-                <td>내용:</td>
-                <td><textarea name="content" rows="10" cols="30" required><%=row.content%></textarea></td>
-            </tr>
-            <tr>
-                <td colspan="2"><input type="reset" value="취소" onclick="history.go(-1)">
-                    <input type="submit" value="글 수정"></td>
-            </tr>
-        </table>
-    </form>
+    <% if(curr_user === row.userid){ %>
+        <form name="write" action="" method="post">
+            <table>
+                <tr>
+                    <td>작성자:</td>
+                    <td><input type="text" name="userid" value="<%=row.userid%>" readonly required></td>
+                </tr>
+                <tr>
+                    <td>제목:</td>
+                    <td><input type="text" name="title" placeholder="제목 입력" value="<%=row.title%>" required></td>
+                </tr>
+                <tr>
+                    <td>내용:</td>
+                    <td><textarea name="content" rows="10" cols="30" required><%=row.content%></textarea></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><input type="reset" value="취소" onclick="history.go(-1)">
+                        <input type="submit" value="글 수정"></td>
+                </tr>
+            </table>
+        </form>
+    <% }else{ %> <!-- 글 작성자가 아닌데 임의로 다른 사람의 글 작성 url로 들어간 경우 -->
+        <p>비정상적인 접근입니다.</p>
+        <button onclick="location.href='/board/list'">글 목록으로 돌아가기</button>
+    <% } %>
 </body>
 
 </html>
