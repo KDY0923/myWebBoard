@@ -42,7 +42,12 @@ router.route('/reg')
 
 router.route('/login')
 .get((req, res) => {
-    res.render('login');
+    let userid = req.session.userid;
+    if(userid){
+        res.render('login_already');
+    }else{
+        res.render('login');
+    }
 })
 .post(async(req, res) => {
     // post data 가져오기
