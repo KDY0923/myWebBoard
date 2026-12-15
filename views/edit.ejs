@@ -10,11 +10,11 @@
 </head>
 
 <body>
-    <main class="board-main">
-        <div class="board-main_top">
-            <h1>글 수정</h1>
-        </div>
-        <% if(curr_user === row.userid){ %>
+    <% if(curr_user === row.userid){ %>
+        <main class="board-main">
+            <div class="board-main_top">
+                <h1>글 수정</h1>
+            </div>
             <form name="write" action="" method="post">
                 <table class="board-form_table">
                     <tr>
@@ -35,11 +35,16 @@
                     </tr>
                 </table>
             </form>
+        </main>
             <% }else{ %> <!-- 글 작성자가 아닌데 임의로 다른 사람의 글 작성 url로 들어간 경우 -->
-            <p>비정상적인 접근입니다.</p>
-            <button onclick="location.href='/board/list'">글 목록으로 돌아가기</button>
-        <% } %>
-    </main>
+        <main>
+            <div class="common-box">
+                <h1>글 수정</h1>
+                <p>비정상적인 접근입니다.</p>
+                <button onclick="location.href='/board/list'">글 목록으로 돌아가기</button>
+            </div>
+        </main>
+            <% } %>
 </body>
 
 </html>
