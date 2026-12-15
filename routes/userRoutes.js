@@ -95,7 +95,7 @@ router.route('/mypage')
     if ( !userid || !name ){
         return res.status(401).render('login_required');
     }
-    return res.status(200).render('mypage');
+    return res.status(200).render('mypage', {curr_name : name, curr_user : userid});
 });
 
 module.exports = router;

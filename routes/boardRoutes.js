@@ -6,7 +6,7 @@ const router = express.Router();
 
 // 로그인 유무로 게시판 라우터 실행하기
 router.use((req, res, next) => {
-    let userid = req.session.userid
+    const userid = req.session.userid
     if(!userid){
         res.render('login_required');
     }else{
@@ -17,7 +17,7 @@ router.use((req, res, next) => {
 // 라우팅 설정
 router.route('/write')
     .get((req, res) => {
-        let userid = req.session.userid;
+        const userid = req.session.userid;
         res.render('write', {curr_user : userid});
     })
     .post(async (req, res) => {
@@ -45,7 +45,7 @@ router.route('/write')
 router.route('/list{/*page}') // 선택적 파라미터로 page 값 받기
     .get(async (req, res) => {
         let page = req.params.page || 0; // page가 없으면 0
-        let userid = req.session.userid;
+        const userid = req.session.userid;
         // db 연결
         let dbConn = require('../db/dbConnect');
         // 전체 글의 수 확인
@@ -83,7 +83,7 @@ router.route('/view/:idx')
         // 글번호 파라미터 받기
         let idx = req.params.idx;
         let page = req.query.page; // 다시 원래 페이지로 돌아가기 위해 받는 파라미터
-        let userid = req.session.userid; //수정, 삭제를 위한 userid값 받아오기(현재 로그인된 user의 ID)
+        const userid = req.session.userid; //수정, 삭제를 위한 userid값 받아오기(현재 로그인된 user의 ID)
 
         // db 변경
         let dbConn = require('../db/dbConnect');
