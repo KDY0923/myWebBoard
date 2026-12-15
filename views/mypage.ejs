@@ -5,29 +5,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>마이페이지</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet"> <!-- 폰트 -->
+    <link rel="stylesheet" href="/CSS/style.css"> <!-- 스타일 시트 -->
 </head>
 
 <body>
-    <h1>마이페이지</h1>
-    <table>
-        <tr>
-            <td>사용자 정보
-        </tr>
-        <tr>
-            <td>아이디</td>
-            <td><%= curr_user %></td>
-        </tr>
-        <tr>
-            <td>이름</td>
-            <td><%= curr_name %></td>
-        </tr>
-        <tr>
-            <td>
-                <p>메인화면으로 돌아가기<button onclick="location.href='/'">메인화면으로</button></p>
-                <p>게시판으로 돌아가기<button onclick="location.href='/board/list'">게시판으로</button></p>
-            </td>
-        </tr>
-    </table>
+    <main>
+        <div class="common-box form-box mypage-box">
+            <h1>마이페이지</h1>
+            <table>
+                <tr>
+                    <td>사용자 정보</td>
+                </tr>
+                <tr>
+                    <td>아이디</td>
+                    <td><%= curr_user %></td>
+                </tr>
+                <tr>
+                    <td>이름</td>
+                    <td><%= curr_name %></td>
+                </tr>
+                <tr>
+                    <td>작성한 게시물 개수</td>
+                    <td><%= postCount %>개</td>
+                </tr>
+                <tr>
+                    <td>작성한 게시물의 총 조회수</td>
+                    <td><%= totalHit %>회</td>
+                </tr>
+                <tr>
+                    <td>
+                        <p>메인화면으로 돌아가기<button onclick="location.href='/'">메인화면으로</button></p>
+                    </td>
+                    <td>
+                        <p>게시판으로 돌아가기<button onclick="location.href='/board/list'">게시판으로</button></p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </main>
 </body>
 
 </html>

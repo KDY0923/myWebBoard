@@ -88,14 +88,30 @@ router.route('/logout')
 })
 
 router.route('/mypage')
-.get((req, res) => {
+.get(async(req, res) => {
     //세션에서 로그인 사용자 정보 가져오기
     const userid = req.session.userid;
     const name = req.session.name;
+    let postCount = 0;
+    let totalHit = 0;
     if ( !userid || !name ){
         return res.status(401).render('login_required');
     }
-    return res.status(200).render('mypage', {curr_name : name, curr_user : userid});
+    //DB 연결
+    let dbConn = require('../db/dbConnect')
+
+    //게시물 수와 조회 수 합계 값 조회 및 전송
+    try{
+        let sql = `select count(*) postCount, Sum(hit) totalHit from board where userid = '${userid}'`;
+        let [results] = await dbConn.query(sql);
+        postCount = results[0].postCount || 0;
+        totalHit = results[0].totalHit || 0;
+        return res.status(200).render('mypage', {curr_name : name, curr_user : userid, postCount : postCount, totalHit : totalHit});
+    }catch(err){
+        console.error('집계값 조회 오류', err);
+        return res.status(500).send('사용자 정보 조회 중 오류가 발생했습니다.');
+    }
+    
 });
 
 module.exports = router;

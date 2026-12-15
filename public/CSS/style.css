@@ -1,0 +1,199 @@
+/* 기본적인 초기화 및 폰트 적용 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Chiron GoRound TC", sans-serif;
+}
+
+/* 전체 배경 */
+body {
+    background-color: #0f172a;
+}
+
+header {
+    background-color: #1e293b;
+    display: flex;
+    color : #f1f5f9;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+main {
+    display: flex;
+    justify-content: center; /* 가로 중앙 정렬 */
+    align-items: center;     /* 세로 중앙 정렬 */
+    min-height: 100vh;       /* 브라우저 화면 높이 */
+    padding: 20px;
+}
+
+/* 박스 디자인(공통인 것은 묶었습니다.) */
+.common-box {
+    /* 요소 배치 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    /* 박스 크기 */
+    width: 90%;
+    max-width: 600px;
+    min-height: 400px;
+
+    /* 여백 */
+    margin: 40px auto;
+    padding: 50px 30px;
+    gap: 20px;
+
+    /* 글자 디자인 */
+    font-size: 30px;
+    text-align: center;
+    color: #f1f5f9;
+
+    /* 박스 디자인 */
+    background-color: #1e293b;
+    border-radius: 20px;
+}
+
+/* 버튼 디자인 기본값 */
+button,
+.header-button,
+input[type="submit"],
+input[type="reset"] {
+    border: none; /* 버튼의 테두리를 제거(디자인 이쁘게 하기 위함) */
+    border-radius: 10px; /* 전체 테두리 모서리 둥글게 만들기 */
+    cursor: pointer; /* 마우스 커서가 올라갔을 때 마우스 모양 변경 */
+    font-size: 20px;
+}
+
+/* 메인화면 및 로그인 버튼 공통 색상 */
+button,
+.header-button,
+input[type="submit"] {
+    background-color: #3b82f6;
+    color: white;
+}
+
+/* 로그인 화면 버튼 */
+button,
+input[type="submit"],
+input[type="reset"] {
+    padding: 10px 15px; /* 상하 좌우 */
+}
+
+/* 버튼 클릭했을 때 색상 변경 */
+button:active,
+input[type="submit"]:active { /* 보내는 타입의 버튼을 클릭했을때(이 둘은 색상 동일) */
+    background-color: #93c5fd;
+}
+
+/* 헤더 버튼 */
+header button {
+    background-color: #475569;
+    border: none;
+    color: #f1f5f9;
+    padding: 10px 15px;
+}
+
+header button:active {
+    background-color: white;
+}
+
+/* 메인화면 버튼 */
+.home-box button { /* 홈(메인화면) 버튼 */
+    margin-top: 80px; /* 위쪽 빈공간 */
+    padding: 20px 25px;
+}
+
+/* 로그인 입력창 디자인 */
+input[type="text"],
+input[type="password"] {
+    font-size: 16px;
+    padding: 8px 10px;
+}
+
+/* 로그인 박스의 테이블 설정 */
+.form-box td {
+    padding: 5px;
+    width: 230px; /* 너비 통일 */
+}
+
+/* 로그인 안에 있는 구분선 간격 늘리기 */
+.form-box hr {
+    margin: 15px;
+    color: #64748b;
+}
+
+/* 초기화 버튼 색 */
+input[type="reset"] {
+    color: #475569;
+}
+
+/* 초기화 버튼 클릭했을 때 */
+input[type="reset"]:active {
+    color: #94a3b8;
+}
+
+/* 안내 메세지가 길기에 크기를 줄이기 위한 별도의 CSS 사용 */
+.notice-box h1{
+    font-size: 55px;
+}
+
+.notice-box p{
+    font-size: 23px;
+}
+
+/* 헤더 GUI 배치 */
+.header-menu{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 헤더 글씨 크기 키우기(OO님) */
+header p{
+    font-size: 20px;
+}
+
+/* 마이페이지 폰트 크기 조절용 CSS */
+.mypage-box td{
+    font-size : 20px;
+}
+
+/* 게시판용 CSS */
+
+/* 게시판 메인 영역 */
+.board-main {
+    display: block; /* 블록 레벨 */
+    width: 100%;
+    max-width: 1800px;
+    min-height: 0;
+    margin: 40px auto;
+    color: #f1f5f9;
+}
+
+.board-main_top{
+    display: flex;
+    justify-content: space-between; /* space-between: 요소 사이 균등 배치 */
+    align-items: center;
+}
+
+.board-main_table{
+    width: 100%;
+    background-color: #1e293b;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.board-main_table th{
+    background-color: #172033;
+    font-size: 25px;
+    font-weight: bold; /* 글씨 두껍게(제목이니 강조 */
+    text-align: center;
+    padding : 15px 10px;
+}
+
+.board-main_table td{
+
+}
