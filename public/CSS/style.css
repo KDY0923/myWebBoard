@@ -155,6 +155,9 @@ input[type="reset"]:active {
 /* 헤더 글씨 크기 키우기(OO님) */
 header p{
     font-size: 20px;
+    margin: 0;
+    position: relative;
+    top: 5px;
 }
 
 /* 게시판용 CSS */
