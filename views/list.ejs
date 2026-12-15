@@ -9,6 +9,9 @@
     <h1>게시판</h1>
     <p>당신의 ID :<%= curr_user %></p>
     <div style="display: inline-block; position: relative; left: 514px;">
+        <form name="logout" action="/users/logout" method="post">
+            <td><button>로그아웃</button></td>
+        </form>
         <button onclick="location.href='/board/write'" style="text-align: right;">글 쓰러가기</button>
     </div>
 

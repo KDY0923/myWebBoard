@@ -75,15 +75,27 @@ router.route('/login')
     }
 });
 
+//로그아웃 기능
+router.route('/logout')
+.post((req, res) => {
+    req.session.destroy((err) => {
+        if(err){
+            console.error('로그아웃 오류', err);
+            return res.status(500).send('로그아웃 세션 삭제 오류'); //500번대는 서버측의 오류, 500번은 DB처리 또는 세션 삭제 오류
+        }
+        res.redirect('/'); //메인 화면으로 이동
+    })
+})
+
 router.route('/mypage')
 .get((req, res) => {
     //세션에서 로그인 사용자 정보 가져오기
     const userid = req.session.userid;
     const name = req.session.name;
     if ( !userid || !name ){
-        return res.status(401).send('로그인이 필요합니다');
+        return res.status(401).render('login_required');
     }
-    return res.status(200).send(`[사용자 정보] ID : ${userid} / 이름 : ${name}`);
+    return res.status(200).render('mypage');
 });
 
 module.exports = router;
