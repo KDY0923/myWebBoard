@@ -156,8 +156,11 @@ input[type="reset"]:active {
 header p{
     font-size: 20px;
     margin: 0;
-    position: relative;
-    top: 5px;
+}
+
+/* 헤더 글씨 위쪽으로 쏠림 방지 */
+.header-menu button{
+    margin-top: 0;
 }
 
 /* 게시판용 CSS */
