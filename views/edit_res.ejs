@@ -4,15 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글 수정</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet"> <!-- 폰트 -->
+    <link rel="stylesheet" href="/CSS/style.css"> <!-- 스타일 시트 -->
 </head>
 <body>
-    <h1>글 수정</h1>
-    <% if(error) { %>
-        <p style="color : red">글 수정 오류입니다.</p>
-        <button onclick="history.go(-1)">돌아가기</button>
-    <% }else { %>
-        <p style="color : green">글 수정이 완료되었습니다.</p>
-        <button onclick="location.href='/board/list'">글 목록</button>
-    <% } %>
+    <main>
+        <div class="common-box">
+            <h1>글 수정</h1>
+            <% if(error) { %>
+                <p style="color : red">글 수정 오류입니다.</p>
+                <button onclick="history.go(-1)">돌아가기</button>
+            <% }else { %>
+                <p style="color : green">글 수정이 완료되었습니다.</p>
+                <button onclick="location.href='/board/list'">글 목록</button>
+            <% } %>
+        </div>
+    </main>
 </body>
 </html>

@@ -65,6 +65,7 @@ input[type="reset"] {
     border-radius: 10px; /* 전체 테두리 모서리 둥글게 만들기 */
     cursor: pointer; /* 마우스 커서가 올라갔을 때 마우스 모양 변경 */
     font-size: 20px;
+    margin-top: 15px;
 }
 
 /* 메인화면 및 로그인 버튼 공통 색상 */
@@ -156,15 +157,10 @@ header p{
     font-size: 20px;
 }
 
-/* 마이페이지 폰트 크기 조절용 CSS */
-.mypage-box td{
-    font-size : 20px;
-}
-
 /* 게시판용 CSS */
-
 /* 게시판 메인 영역 */
-.board-main {
+.board-main,
+.mypage-main{
     display: block; /* 블록 레벨 */
     width: 100%;
     max-width: 1800px;
@@ -173,7 +169,8 @@ header p{
     color: #f1f5f9;
 }
 
-.board-main_top{
+.board-main_top,
+.mypage-main_top{
     display: flex;
     justify-content: space-between; /* space-between: 요소 사이 균등 배치 */
     align-items: center;
@@ -191,9 +188,98 @@ header p{
     font-size: 25px;
     font-weight: bold; /* 글씨 두껍게(제목이니 강조 */
     text-align: center;
-    padding : 15px 10px;
+    padding: 15px 10px;
 }
 
 .board-main_table td{
+    font-size: 18px;
+    padding: 15px 10px;
+    text-align: center;
+    vertical-align: middle;
+    border-right: 2px solid #334155; /* 오른쪽 구분선 */
+    border-top: 2px solid #334155; /* 위쪽 구분선 */
+}
 
+.board-main_page{
+    width: 200px;
+    margin: 20px auto;
+    text-align: center;
+    font-size: 22px;
+}
+
+/* 글 보기 영역 */
+.board-view_table,
+.mypage-table{
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 10px;
+    background-color: #1e293b;
+}
+
+.board-view_table td,
+.mypage-table td{
+    font-size: 20px;
+    padding: 15px 20px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 2px solid #334155;
+}
+
+.board-view_bottom{
+    width: 100%;
+    font-size: 20px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+/* 링크 색상이 눈이 아파 수정하였습니다. */
+.board-main a:link,
+.board-main a:visited{
+    color: #e2e8f0;
+    text-decoration: none;
+}
+
+.board-main a:hover{
+    color: #93c5fd;
+}
+
+.board-main a:active{
+    color: #60a5fa;
+}
+
+/* 글 쓰기 / 수정창 전용 CSS */
+.board-form_table{
+    width: 100%;
+    margin-top: 15px;
+    background-color: #1e293b;
+    border-radius: 10px;
+}
+
+.board-form_table input[type="text"],
+.board-form_table textarea {
+    width: 100%;
+    font-size: 18px;
+    padding: 10px 15px;
+    border: 2px solid #475569;
+    border-radius: 10px;
+    background-color: #0f172a;
+    color: #f1f5f9;
+
+}
+
+.board-form_table td {
+    font-size: 20px;
+    padding: 15px 20px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.board-form_bottom td {
+    text-align: right;
+    padding: 15px 20px;
+}
+
+/* 마이페이지 버튼 여백 주기 */
+.mypage-bottom button {
+    margin-left: 15px;
 }

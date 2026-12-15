@@ -4,18 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글 삭제</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet"> <!-- 폰트 -->
+    <link rel="stylesheet" href="/CSS/style.css"> <!-- 스타일 시트 -->
 </head>
 <body>
-    <h1>글 삭제</h1>
-    <% if(curr_user === row.userid){ %>
-        <form name="del" action="" method="post">
-            <p>정말로 삭제하시겠습니까?</p>
-            <button onclick="history.go(-1)">취소</button>
-            <input type="submit" value="삭제">
-        </form>
-    <% }else{ %> <!-- 글 작성자가 아닌데 임의로 다른 사람의 글 작성 url로 들어간 경우 -->
-        <p>비정상적인 접근입니다.</p>
-        <button type="button" onclick="location.href='/board/list'">글 목록으로 돌아가기</button>
-    <% } %>
+    <main>
+        <div class="common-box">
+            <h1>글 삭제</h1>
+            <% if(curr_user === row.userid){ %>
+                <form name="del" action="" method="post">
+                    <p>정말로 삭제하시겠습니까?</p>
+                    <button type="button" onclick="history.go(-1)">취소</button>
+                    <input type="submit" value="삭제">
+                </form>
+            <% }else{ %> <!-- 글 작성자가 아닌데 임의로 다른 사람의 글 작성 url로 들어간 경우 -->
+                <p>비정상적인 접근입니다.</p>
+                <button type="button" onclick="location.href='/board/list'">글 목록으로 돌아가기</button>
+            <% } %>
+        </div>
+    </main>
 </body>
 </html>

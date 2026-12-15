@@ -50,7 +50,7 @@ router.route('/list{/*page}') // 선택적 파라미터로 page 값 받기
         let dbConn = require('../db/dbConnect');
         // 전체 글의 수 확인
         let totalCount = 0; // 전체 글 수
-        let pageCount = 5; // 페이지당 글 수
+        let pageCount = 7; // 페이지당 글 수
         let totalPage = 0; // 전체 페이지 수
         let offset = 0; // 페이지의 첫 글의 위치
         try {

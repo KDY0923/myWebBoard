@@ -1,20 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
-    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet"> <!-- 폰트 -->
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet">
+    <!-- 폰트 -->
     <link rel="stylesheet" href="/CSS/style.css"> <!-- 스타일 시트 -->
 </head>
+
 <body>
     <header>
         <h1>36 SQUARE</h1>
         <div class="header-menu">
-            <p><%= username %>님</p>
-            <button onclick="location.href='/users/mypage'" style="text-align: right;" class="header-button">마이페이지</button>
+            <p>
+                <%= username %>님
+            </p>
+            <button onclick="location.href='/users/mypage'" style="text-align: right;"
+                class="header-button">마이페이지</button>
             <form name="logout" action="/users/logout" method="post">
-                <td><button>로그아웃</button></td>
+                <button>로그아웃</button>
             </form>
         </div>
     </header>
@@ -27,46 +33,51 @@
             <tr>
                 <!-- 열 너비를 비율로 나눔 -->
                 <th style="width: 8%;">번호</th>
-                <th style="width: 12%;">작성자</th>
                 <th style="width: 48%;">제목</th>
+                <th style="width: 12%;">작성자</th>
                 <th style="width: 24%;">작성일</th>
                 <th style="width: 8%;">조회</th>
             </tr>
-            <% for(let i = 0; i < rows.length; i++){
-                let row = rows[i];
-            %>
-            <tr>
-                <td style="text-align: center;"><%= row.idx %></td>
-                <td><%= row.userid %></td>
-                <td><a href="/board/view/<%= row.idx %>?page=<%= page %>"><%= row.title %></a></td> <!-- ?page=값을 이용해 page값 받아오기 -->
-                <td><%= row.reg_date %></td>
-                <td style="text-align: center;"><%= row.hit %></td>
-            </tr>
-            <% } %>
+            <% for(let i=0; i < rows.length; i++){ let row=rows[i]; %>
+                <tr>
+                    <td style="text-align: center;">
+                        <%= row.idx %>
+                    </td>
+                    <td><a href="/board/view/<%= row.idx %>?page=<%= page %>">
+                            <%= row.title %>
+                        </a></td> <!-- ?page=값을 이용해 page값 받아오기 -->
+                    <td>
+                        <%= row.userid %>
+                    </td>
+                    <td>
+                        <%= row.reg_date %>
+                    </td>
+                    <td style="text-align: center;">
+                        <%= row.hit %>
+                    </td>
+                </tr>
+                <% } %>
         </table>
-
-        <%
-            let prev = Number(page)-1;
-            let next = Number(page)+1;
-        %>
-        <table>
-            <tr>
-                <td width="33%">
-                    <% if(prev >= 0) { %>
-                    <a href="/board/list/<%=prev%>">[이전]</a>
-                    <% } %>
-                </td>
-                <td style="text-align: center; vertical-align: middle;">
-                    <!-- index번호는 0부터 시작이니, 사용자에게 1부터 보여주기 위해 'page+1' 사용 -->
-                    <%= Number(page)+1 %>
-                </td>
-                <td width="33%">
-                    <% if(next < totalPage) { %>
-                    <a href="/board/list/<%=next%>">[다음]</a>
-                    <% } %>
-                </td>
-            </tr>
-        </table>
+        <% let prev=Number(page)-1; let next=Number(page)+1; %>
+            <table class="board-main_page">
+                <tr>
+                    <td width="33%">
+                        <% if(prev>= 0) { %>
+                            <a href="/board/list/<%=prev%>">[이전]</a>
+                            <% } %>
+                    </td>
+                    <td style="text-align: center; vertical-align: middle;">
+                        <!-- index번호는 0부터 시작이니, 사용자에게 1부터 보여주기 위해 'page+1' 사용 -->
+                        <%= Number(page)+1 %>
+                    </td>
+                    <td width="33%">
+                        <% if(next < totalPage) { %>
+                            <a href="/board/list/<%=next%>">[다음]</a>
+                            <% } %>
+                    </td>
+                </tr>
+            </table>
     </main>
 </body>
+
 </html>

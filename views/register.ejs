@@ -4,31 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>회원가입</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet"> <!-- 폰트 -->
+    <link rel="stylesheet" href="/CSS/style.css"> <!-- 스타일 시트 -->
 </head>
 <body>
-    <h1>회원가입</h1>
-    <form name="reg" action="" method="post">
-        <table>
-            <tr>
-                <td>아이디(ID)</td>
-                <td><input type="text" name="userid" placeholder="사용할 아이디 입력" required></td>
-            </tr>
-            <tr>
-                <td>비밀번호(PW)</td>
-                <td><input type="password" name="passwd" placeholder="사용할 암호 입력" required></td>
-            </tr>
-            <tr>
-                <td>이름</td>
-                <td><input type="text" name="name" placeholder="이름 입력" required></td>
-            </tr>
-            <tr>
-                <td>이메일</td>
-                <td><input type="text" name="email" placeholder="email 주소 입력" required></td>
-            </tr>
-            <tr>
-                <td colspan="2"><input type="reset" value="초기화"> <input type="submit" value="가입"></td>
-            </tr>
-        </table>
-    </form>
+    <main>
+        <div class="common-box form-box">
+            <h1>회원가입</h1>
+            <form name="reg" action="" method="post">
+                <table>
+                    <tr>
+                        <td>아이디(ID)</td>
+                        <td><input type="text" name="userid" placeholder="사용할 아이디 입력" required></td>
+                    </tr>
+                    <tr>
+                        <td>비밀번호(PW)</td>
+                        <td><input type="password" name="passwd" placeholder="사용할 암호 입력" required></td>
+                    </tr>
+                    <tr>
+                        <td>이름</td>
+                        <td><input type="text" name="name" placeholder="이름 입력" required></td>
+                    </tr>
+                    <tr>
+                        <td>이메일</td>
+                        <td><input type="text" name="email" placeholder="email 주소 입력" required></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><input type="reset" value="초기화"> <input type="submit" value="가입"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </main>
 </body>
 </html>

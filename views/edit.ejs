@@ -5,35 +5,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글 수정</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet"> <!-- 폰트 -->
+    <link rel="stylesheet" href="/CSS/style.css"> <!-- 스타일 시트 -->
 </head>
 
 <body>
-    <h1>글 수정</h1>
-    <% if(curr_user === row.userid){ %>
-        <form name="write" action="" method="post">
-            <table>
-                <tr>
-                    <td>작성자:</td>
-                    <td><input type="text" name="userid" value="<%=row.userid%>" readonly required></td>
-                </tr>
-                <tr>
-                    <td>제목:</td>
-                    <td><input type="text" name="title" placeholder="제목 입력" value="<%=row.title%>" required></td>
-                </tr>
-                <tr>
-                    <td>내용:</td>
-                    <td><textarea name="content" rows="10" cols="30" required><%=row.content%></textarea></td>
-                </tr>
-                <tr>
-                    <td colspan="2"><input type="reset" value="취소" onclick="history.go(-1)">
-                        <input type="submit" value="글 수정"></td>
-                </tr>
-            </table>
-        </form>
-    <% }else{ %> <!-- 글 작성자가 아닌데 임의로 다른 사람의 글 작성 url로 들어간 경우 -->
-        <p>비정상적인 접근입니다.</p>
-        <button onclick="location.href='/board/list'">글 목록으로 돌아가기</button>
-    <% } %>
+    <main class="board-main">
+        <div class="board-main_top">
+            <h1>글 수정</h1>
+        </div>
+        <% if(curr_user === row.userid){ %>
+            <form name="write" action="" method="post">
+                <table class="board-form_table">
+                    <tr>
+                        <td>작성자:</td>
+                        <td><input type="text" name="userid" value="<%=row.userid%>" readonly required></td>
+                    </tr>
+                    <tr>
+                        <td>제목:</td>
+                        <td><input type="text" name="title" placeholder="제목 입력" value="<%=row.title%>" required></td>
+                    </tr>
+                    <tr>
+                        <td>내용:</td>
+                        <td><textarea name="content" rows="10" cols="30" required><%=row.content%></textarea></td>
+                    </tr>
+                    <tr class="board-form_bottom">
+                        <td colspan="2"><input type="reset" value="취소" onclick="history.go(-1)">
+                            <input type="submit" value="글 수정"></td>
+                    </tr>
+                </table>
+            </form>
+            <% }else{ %> <!-- 글 작성자가 아닌데 임의로 다른 사람의 글 작성 url로 들어간 경우 -->
+            <p>비정상적인 접근입니다.</p>
+            <button onclick="location.href='/board/list'">글 목록으로 돌아가기</button>
+        <% } %>
+    </main>
 </body>
 
 </html>

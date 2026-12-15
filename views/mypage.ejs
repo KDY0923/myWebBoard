@@ -11,11 +11,13 @@
 
 <body>
     <main>
-        <div class="common-box form-box mypage-box">
-            <h1>마이페이지</h1>
-            <table>
+        <div class="mypage-main">
+            <div class="mypage-main_top">
+                <h1>마이페이지</h1>
+            </div>
+            <table class="mypage-table">
                 <tr>
-                    <td>사용자 정보</td>
+                    <td colspan="2">사용자 정보</td>
                 </tr>
                 <tr>
                     <td>아이디</td>
@@ -33,7 +35,7 @@
                     <td>작성한 게시물의 총 조회수</td>
                     <td><%= totalHit %>회</td>
                 </tr>
-                <tr>
+                <tr class="mypage-bottom">
                     <td>
                         <p>메인화면으로 돌아가기<button onclick="location.href='/'">메인화면으로</button></p>
                     </td>

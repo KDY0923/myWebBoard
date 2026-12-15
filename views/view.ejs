@@ -5,50 +5,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글 보기</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet"> <!-- 폰트 -->
+    <link rel="stylesheet" href="/CSS/style.css"> <!-- 스타일 시트 -->
 </head>
 
 <body>
-    <h1>글 보기</h1>
-    <table>
-        <tr>
-            <td>작성자: </td>
-            <td><%= row.userid %></td>
-        </tr>
-        <tr>
-            <td>제목: </td>
-            <td><%= row.title %></td>
-        </tr>
-        <tr>
-            <td>작성일: </td>
-            <td><%= row.reg_date %></td>
-        </tr>
-        <tr>
-            <td>조회수: </td>
-            <td><%= row.hit %></td>
-        </tr>
-        <tr>
-            <td>내용: </td>
-            <!-- html 출력 %= %- 사용 -->
-            <td><%- row.content %></td>
-        </tr>
-    </table>
-    <table>
-        <tr>
-            <% if(curr_user === row.userid){ %>
-                <td>
-                    <a href="/board/edit/<%= row.idx %>">[수정]</a>
+    <header>
+        <h1>36 SQUARE</h1>
+        <div class="header-menu">
+            <p><%= curr_user %>님</p>
+            <button onclick="location.href='/users/mypage'" style="text-align: right;"
+                class="header-button">마이페이지</button>
+            <form name="logout" action="/users/logout" method="post">
+                <button>로그아웃</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="board-main">
+        <div class="board-main_top">
+            <h1>글 보기</h1>
+        </div>
+        <table class="board-view_table">
+            <tr>
+                <td>작성자: </td>
+                <td><%= row.userid %></td>
+            </tr>
+            <tr>
+                <td>제목: </td>
+                <td><%= row.title %></td>
+            </tr>
+            <tr>
+                <td>작성일: </td>
+                <td><%= row.reg_date %></td>
+            </tr>
+            <tr>
+                <td>조회수: </td>
+                <td><%= row.hit %></td>
+            </tr>
+            <tr>
+                <td>내용: </td>
+                <!-- html 출력 %= %- 사용 -->
+                <td><%- row.content %></td>
+            </tr>
+        </table>
+
+        <table class="board-view_bottom">
+            <tr>
+                <td colspan="2" style="text-align: left;">
+                    <a href="/board/list/<%= page %>">[글 목록]</a>
                 </td>
-                <td>
-                    <a href="/board/del/<%= row.idx %>">[삭제]</a>
-                </td>
-            <% } %>
-        </tr>
-        <tr>
-            <td colspan="2">
-                <a href="/board/list/<%= page %>">[글 목록]</a>
-            </td>
-        </tr>
-    </table>
+                <% if(curr_user === row.userid){ %>
+                    <td style="text-align: right;">
+                        <a href="/board/edit/<%= row.idx %>">[수정]</a>
+                        <a href="/board/del/<%= row.idx %>">[삭제]</a>
+                    </td>
+                <% } %>
+            </tr>
+        </table>
+    </main>
 </body>
 
 </html>

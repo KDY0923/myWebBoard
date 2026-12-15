@@ -5,29 +5,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글쓰기</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap" rel="stylesheet"> <!-- 폰트 -->
+    <link rel="stylesheet" href="/CSS/style.css"> <!-- 스타일 시트 -->
 </head>
 
 <body>
-    <h1>글쓰기</h1>
-    <form name="write" action="" method="post">
-        <table>
-            <tr>
-                <td>작성자:</td>
-                <td><input type="text" name="userid" value="<%= curr_user %>" readonly required></td> <!-- 유저명 session에서 받아온거 그대로 사용 -->
-            </tr>
-            <tr>
-                <td>제목:</td>
-                <td><input type="text" name="title" placeholder="제목 입력" required></td>
-            </tr>
-            <tr>
-                <td>내용:</td>
-                <td><textarea name="content" rows="10" cols="30" required></textarea></td>
-            </tr>
-            <tr>
-                <td colspan="2"><input type="reset" value="초기화"> <input type="submit" value="글 등록"></td>
-            </tr>
+    <main class="board-main">
+        <div class="board-main_top">
+            <h1>글쓰기</h1>
+        </div>
+        <form name="write" action="" method="post">
+            <table class="board-form_table">
+                <tr>
+                    <td>작성자:</td>
+                    <td><input type="text" name="userid" value="<%= curr_user %>" readonly required></td> <!-- 유저명 session에서 받아온거 그대로 사용 -->
+                </tr>
+                <tr>
+                    <td>제목:</td>
+                    <td><input type="text" name="title" placeholder="제목 입력" required></td>
+                </tr>
+                <tr>
+                    <td>내용:</td>
+                    <td><textarea name="content" rows="10" cols="30" required></textarea></td>
+                </tr>
+                <tr class="board-form_bottom">
+                    <td colspan="2"><input type="reset" value="초기화"> <input type="submit" value="글 등록"></td>
+                </tr>
         </table>
-    </form>
+        </form>
+        <button onclick="location.href='/board/list'" style="margin-top: 15px;">게시판으로</button>
+    </main>
 </body>
 
 </html>
